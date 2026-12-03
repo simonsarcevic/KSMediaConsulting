@@ -32,6 +32,16 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
+  it('lists the products in the solutions navigation', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const products = Array.from(
+      fixture.nativeElement.querySelectorAll('.solutions-dropdown a') as NodeListOf<HTMLElement>,
+    ).map((link) => link.textContent?.trim());
+
+    expect(products).toEqual(['KSAuth', 'KSMail', 'KSCloud']);
+  });
+
   it('should render title', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

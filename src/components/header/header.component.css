@@ -5,11 +5,14 @@
   inset: 0 0 auto;
 }
 header {
+  position: relative;
+  box-sizing: border-box;
   height: 88px;
-  padding: 0 clamp(24px, 5vw, 72px);
+  padding: 22px clamp(24px, 5vw, 72px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  overflow: clip;
   background: rgba(246, 241, 231, 0.84);
   border-bottom: 1px solid transparent;
   transition:
@@ -19,6 +22,8 @@ header {
 }
 header.compact {
   height: 66px;
+  padding-top: 11px;
+  padding-bottom: 11px;
   border-color: rgba(142, 154, 139, 0.35);
   background: rgba(246, 241, 231, 0.94);
   backdrop-filter: blur(12px);
@@ -50,6 +55,98 @@ nav a::after {
 }
 nav a:hover::after {
   width: 100%;
+}
+.solutions-menu {
+  position: static;
+}
+.solutions-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 2px;
+  color: var(--graphite);
+  font-size: 0.86rem;
+  cursor: pointer;
+  list-style: none;
+}
+.solutions-menu summary::-webkit-details-marker {
+  display: none;
+}
+.solutions-menu summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.28s ease;
+}
+.solutions-menu:hover summary::after,
+.solutions-menu:focus-within summary::after,
+.solutions-menu[open] summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+header:has(.solutions-menu:hover),
+header:has(.solutions-menu:focus-within),
+header:has(.solutions-menu[open]) {
+  height: 190px;
+  border-color: rgba(142, 154, 139, 0.35);
+  backdrop-filter: blur(14px);
+}
+header.compact:has(.solutions-menu:hover),
+header.compact:has(.solutions-menu:focus-within),
+header.compact:has(.solutions-menu[open]) {
+  height: 168px;
+}
+.solutions-dropdown {
+  position: absolute;
+  inset: 88px 0 auto;
+  min-height: 102px;
+  padding: 20px clamp(24px, 5vw, 72px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(120px, 1fr));
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  border-top: 1px solid rgba(142, 154, 139, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 0.28s ease 0.05s, transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+header.compact .solutions-dropdown {
+  top: 66px;
+}
+.solutions-menu:hover .solutions-dropdown,
+.solutions-menu:focus-within .solutions-dropdown,
+.solutions-menu[open] .solutions-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.dropdown-label {
+  padding-right: clamp(10px, 2vw, 28px);
+  color: var(--sage);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+.solutions-dropdown a {
+  padding: 14px 18px;
+  border-left: 1px solid rgba(142, 154, 139, 0.32);
+  font-size: 1rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.solutions-dropdown a::after {
+  display: none;
+}
+.solutions-dropdown a:hover,
+.solutions-dropdown a:focus-visible {
+  background: rgba(142, 154, 139, 0.16);
+  transform: translateY(-2px);
+  outline: none;
 }
 .nav-cta {
   border: 0;
@@ -132,14 +229,27 @@ nav a:hover::after {
   header,
   header.compact {
     height: 72px;
+    padding-top: 0;
+    padding-bottom: 0;
+    align-items: center;
+    overflow: visible;
+    backdrop-filter: none;
+  }
+  header:has(.solutions-menu:hover),
+  header:has(.solutions-menu:focus-within),
+  header:has(.solutions-menu[open]),
+  header.compact:has(.solutions-menu:hover),
+  header.compact:has(.solutions-menu:focus-within),
+  header.compact:has(.solutions-menu[open]) {
+    height: 72px;
     backdrop-filter: none;
   }
   .brand img {
     width: 150px;
   }
   .menu-toggle {
+    position: relative;
     display: grid;
-    gap: 6px;
     border: 0;
     background: transparent;
     padding: 10px;
@@ -149,30 +259,100 @@ nav a:hover::after {
     z-index: 2;
   }
   .menu-toggle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
     width: 24px;
     height: 1px;
     background: var(--graphite);
+    transform-origin: center;
+    transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .menu-toggle span:first-child {
+    transform: translate(-50%, -4px);
+  }
+  .menu-toggle span:last-child {
+    transform: translate(-50%, 4px);
+  }
+  .menu-toggle[aria-expanded='true'] span:first-child {
+    transform: translate(-50%, 0) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded='true'] span:last-child {
+    transform: translate(-50%, 0) rotate(-45deg);
   }
   nav {
     position: fixed;
-    inset: 0;
+    inset: 0 0 0 auto;
+    width: min(88vw, 390px);
     padding: 104px 26px 32px;
+    box-sizing: border-box;
     background: var(--ivory);
+    border-left: 1px solid rgba(142, 154, 139, 0.28);
+    box-shadow: -18px 0 50px rgba(15, 18, 15, 0.18);
     flex-direction: column;
     align-items: flex-start;
-    transform: translateY(-105%);
+    gap: 18px;
+    overflow-y: auto;
+    transform: translateX(105%);
     visibility: hidden;
     pointer-events: none;
-    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition:
+      transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0.42s;
   }
   nav.open {
-    transform: translateY(0);
+    transform: translateX(0);
     visibility: visible;
     pointer-events: auto;
   }
   nav a {
+    width: 100%;
+    box-sizing: border-box;
     font-family: 'Libre Caslon Text', serif;
     font-size: 1.6rem;
+  }
+  .solutions-menu {
+    position: relative;
+    width: 100%;
+  }
+  .solutions-menu summary {
+    width: fit-content;
+    font-family: 'Libre Caslon Text', serif;
+    font-size: 1.6rem;
+  }
+  .solutions-dropdown,
+  .solutions-menu:hover .solutions-dropdown,
+  .solutions-menu:focus-within .solutions-dropdown {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    padding: 8px 0 0 14px;
+    display: none;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 2px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+  .solutions-menu[open] .solutions-dropdown {
+    display: grid;
+    transform: none;
+  }
+  .solutions-dropdown a {
+    width: 100%;
+    padding: 9px 0;
+    border-left: 0;
+    font-family: Figtree, sans-serif;
+    font-size: 1rem;
+  }
+  .dropdown-label {
+    padding: 6px 0;
+    white-space: nowrap;
   }
   .nav-cta {
     margin-top: auto;

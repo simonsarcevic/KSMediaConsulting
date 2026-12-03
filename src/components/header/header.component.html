@@ -19,6 +19,20 @@
     <span></span><span></span>
   </button>
   <nav id="main-navigation" [class.open]="menuOpen()" aria-label="Hauptnavigation">
+    <details
+      class="solutions-menu"
+      #solutionsMenu
+      (mouseenter)="openDesktopSolutionsMenu(solutionsMenu)"
+      (mouseleave)="closeDesktopSolutionsMenu(solutionsMenu)"
+    >
+      <summary>Lösungen</summary>
+      <div class="solutions-dropdown" aria-label="Produkte">
+        <span class="dropdown-label">Produkte</span>
+        <a href="#leistungen" (click)="closeSolutionsMenu(solutionsMenu)">KSAuth</a>
+        <a href="#leistungen" (click)="closeSolutionsMenu(solutionsMenu)">KSMail</a>
+        <a href="#leistungen" (click)="closeSolutionsMenu(solutionsMenu)">KSCloud</a>
+      </div>
+    </details>
     <a href="#leistungen" (click)="closeMenu()">Leistungen</a
     ><a href="#ueber-uns" (click)="closeMenu()">Über uns</a
     ><a href="#prozess" (click)="closeMenu()">Prozess</a>

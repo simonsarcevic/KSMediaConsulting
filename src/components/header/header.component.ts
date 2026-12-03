@@ -22,4 +22,19 @@ export class HeaderComponent {
   protected closeMenu(): void {
     this.menuOpen.set(false);
   }
+  protected closeSolutionsMenu(menu: HTMLDetailsElement): void {
+    menu.open = false;
+    this.closeMenu();
+  }
+  protected openDesktopSolutionsMenu(menu: HTMLDetailsElement): void {
+    if (window.matchMedia('(min-width: 761px)').matches) {
+      menu.open = true;
+    }
+  }
+  protected closeDesktopSolutionsMenu(menu: HTMLDetailsElement): void {
+    if (window.matchMedia('(min-width: 761px)').matches) {
+      menu.open = false;
+      menu.querySelector('summary')?.blur();
+    }
+  }
 }
