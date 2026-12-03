@@ -31,8 +31,17 @@ export class HeaderComponent {
       menu.open = true;
     }
   }
-  protected closeDesktopSolutionsMenu(menu: HTMLDetailsElement): void {
+  protected keepDesktopSolutionsOpen(event: MouseEvent, menu: HTMLDetailsElement): void {
     if (window.matchMedia('(min-width: 761px)').matches) {
+      event.preventDefault();
+      menu.open = true;
+    }
+  }
+  protected closeDesktopSolutionsMenu(event: MouseEvent): void {
+    if (window.matchMedia('(min-width: 761px)').matches) {
+      const header = event.currentTarget as HTMLElement;
+      const menu = header.querySelector<HTMLDetailsElement>('.solutions-menu');
+      if (!menu) return;
       menu.open = false;
       menu.querySelector('summary')?.blur();
     }

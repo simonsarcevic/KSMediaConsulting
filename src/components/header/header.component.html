@@ -1,4 +1,4 @@
-<header [class.compact]="compact()">
+<header [class.compact]="compact()" (mouseleave)="closeDesktopSolutionsMenu($event)">
   <a class="brand" href="#start" aria-label="KS Media Consulting – Startseite"
     ><img
       [src]="
@@ -23,9 +23,8 @@
       class="solutions-menu"
       #solutionsMenu
       (mouseenter)="openDesktopSolutionsMenu(solutionsMenu)"
-      (mouseleave)="closeDesktopSolutionsMenu(solutionsMenu)"
     >
-      <summary>Lösungen</summary>
+      <summary (click)="keepDesktopSolutionsOpen($event, solutionsMenu)">Lösungen</summary>
       <div class="solutions-dropdown" aria-label="Produkte">
         <span class="dropdown-label">Produkte</span>
         <a href="#leistungen" (click)="closeSolutionsMenu(solutionsMenu)">KSAuth</a>
